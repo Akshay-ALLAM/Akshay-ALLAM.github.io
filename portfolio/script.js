@@ -311,6 +311,25 @@ const translations = {
     "projects.card5Point1": "Built with n8n, Retell AI and Google Sheets.",
     "projects.card5Point2": "Personal demo with a test call, no real customer.",
     "projects.card5Link": "Code and documentation on GitHub.",
+    "demos.eyebrow": "Demo videos",
+    "demos.title": "Watch each automation in English or French.",
+    "demos.note": "Narrated with an AI voice cloned from my own voice. Choose EN or FR on each video.",
+    "demos.stockTitle": "Supply Chain Stock Rebalancing",
+    "demos.stockHook": "Stock chaos, turned into an automatic transfer plan",
+    "demos.voiceTitle": "AI Voice Sales Agent",
+    "demos.voiceHook": "An AI that makes sales calls for you",
+    "demos.hireTitle": "HireFlow Resume Screening",
+    "demos.hireHook": "Resume screening on autopilot",
+    "demos.restTitle": "Restaurant Telegram Agent",
+    "demos.restHook": "A restaurant that takes orders in Telegram",
+    "demos.leadTitle": "AI B2B Lead Qualification",
+    "demos.leadHook": "Google Maps leads, qualified by AI",
+    "demos.feedTitle": "AI Client Feedback Routing",
+    "demos.feedHook": "Client feedback, routed by AI",
+    "demos.emailTitle": "AI Email Automation",
+    "demos.emailHook": "AI that reads and drafts your emails",
+    "demos.suppTitle": "AI Customer Support Automation",
+    "demos.suppHook": "Customer support, automated with AI",
     "projects.meta": "Code and documentation on GitHub.",
     "projects.github": "See all projects on GitHub",
     "experience.autoDate": "Jul 2026 - Present",
@@ -477,6 +496,25 @@ const translations = {
     "projects.card5Point1": "Construit avec n8n, Retell AI et Google Sheets.",
     "projects.card5Point2": "Démo personnelle avec un appel de test, sans vrai client.",
     "projects.card5Link": "Code et documentation sur GitHub.",
+    "demos.eyebrow": "Vidéos de démo",
+    "demos.title": "Chaque automatisation en anglais ou en français.",
+    "demos.note": "Narration avec une voix IA clonée à partir de ma propre voix. Choisissez EN ou FR sur chaque vidéo.",
+    "demos.stockTitle": "Rééquilibrage des stocks (supply chain)",
+    "demos.stockHook": "Le chaos des stocks, transformé en plan de transferts automatique",
+    "demos.voiceTitle": "Agent vocal IA de vente",
+    "demos.voiceHook": "Une IA qui passe vos appels commerciaux",
+    "demos.hireTitle": "HireFlow : tri de CV par IA",
+    "demos.hireHook": "Le tri des CV en pilote automatique",
+    "demos.restTitle": "Agent Telegram pour restaurant",
+    "demos.restHook": "Un restaurant qui prend ses commandes sur Telegram",
+    "demos.leadTitle": "Qualification de leads B2B par IA",
+    "demos.leadHook": "Des leads Google Maps qualifiés par IA",
+    "demos.feedTitle": "Routage des retours clients par IA",
+    "demos.feedHook": "Les retours clients, routés par IA",
+    "demos.emailTitle": "Automatisation d'e-mails par IA",
+    "demos.emailHook": "Une IA qui lit et rédige vos e-mails",
+    "demos.suppTitle": "Support client automatisé par IA",
+    "demos.suppHook": "Le support client automatisé par IA",
     "projects.meta": "Code et documentation sur GitHub.",
     "projects.github": "Voir tous les projets sur GitHub",
     "experience.autoDate": "Juil. 2026 - Aujourd'hui",
@@ -535,6 +573,26 @@ document.querySelectorAll("[data-lang-switch]").forEach((button) => {
 });
 
 setLanguage(localStorage.getItem("portfolioLanguage") || "en");
+
+/* demo videos: EN/FR choice per video, follows the site language */
+function setDemoLang(card, lang) {
+  const video = card.querySelector(".demo-video");
+  if (!video) return;
+  const src = video.dataset["src" + lang.charAt(0).toUpperCase() + lang.slice(1)];
+  card.querySelectorAll("[data-demo-lang]").forEach((b) => b.classList.toggle("active", b.dataset.demoLang === lang));
+  if (video.getAttribute("src") === src) return;
+  const wasPlaying = !video.paused && !video.ended;
+  const t = video.currentTime || 0;
+  video.setAttribute("src", src);
+  video.load();
+  if (wasPlaying) { video.addEventListener("loadedmetadata", () => { video.currentTime = 0; video.play().catch(() => {}); }, { once: true }); }
+}
+document.querySelectorAll(".demo-card").forEach((card) => {
+  card.querySelectorAll("[data-demo-lang]").forEach((b) => b.addEventListener("click", () => setDemoLang(card, b.dataset.demoLang)));
+});
+function syncDemoLang(lang) { document.querySelectorAll(".demo-card").forEach((c) => setDemoLang(c, lang === "fr" ? "fr" : "en")); }
+document.querySelectorAll("[data-lang-switch]").forEach((b) => b.addEventListener("click", () => syncDemoLang(b.dataset.langSwitch)));
+syncDemoLang(localStorage.getItem("portfolioLanguage") || "en");
 
 runLoader();
 resize();

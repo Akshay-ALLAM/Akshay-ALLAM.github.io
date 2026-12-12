@@ -2507,3 +2507,9 @@ p {
   border-radius: 12px;
   background: #000;
 }
+
+.demo-heading { margin-top: 3rem; }
+.demo-lang { display: inline-flex; gap: 0.35rem; margin: 0.25rem 0 0.5rem; }
+.demo-lang button { cursor: pointer; border: 1px solid currentColor; background: transparent; color: inherit; border-radius: 999px; padding: 0.2rem 0.8rem; font: inherit; font-size: 0.85rem; font-weight: 700; opacity: 0.6; }
+.demo-lang button.active { opacity: 1; background: #ffd54a; color: #1f2a44; border-color: #ffd54a; }
+.demo-video { cursor: pointer; }
