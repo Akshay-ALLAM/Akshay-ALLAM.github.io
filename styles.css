@@ -2513,3 +2513,7 @@ p {
 .demo-lang button { cursor: pointer; border: 1px solid currentColor; background: transparent; color: inherit; border-radius: 999px; padding: 0.2rem 0.8rem; font: inherit; font-size: 0.85rem; font-weight: 700; opacity: 0.6; }
 .demo-lang button.active { opacity: 1; background: #ffd54a; color: #1f2a44; border-color: #ffd54a; }
 .demo-video { cursor: pointer; }
+
+.demo-card { display: flex; flex-direction: column; }
+.demo-card .demo-lang { margin-top: auto; padding-top: 0.5rem; }
+.demo-card .casework-meta { margin-top: 0.5rem; }
