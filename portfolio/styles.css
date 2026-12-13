@@ -2517,3 +2517,11 @@ p {
 .demo-card { display: flex; flex-direction: column; }
 .demo-card .demo-lang { margin-top: auto; padding-top: 0.5rem; }
 .demo-card .casework-meta { margin-top: 0.5rem; }
+
+/* organized projects grid */
+.demo-grid { counter-reset: proj; align-items: stretch; }
+.demo-card { counter-increment: proj; min-height: 0; }
+.demo-card > span::before { content: counter(proj, decimal-leading-zero) "  /  "; opacity: .55; }
+.demo-card > p { flex: 0 0 auto; }
+.demo-card .demo-video { width: 100%; border-radius: 12px; background: #111; aspect-ratio: 16 / 9; }
+.demo-card .demo-lang { margin-top: auto; }
