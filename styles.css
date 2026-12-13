@@ -2525,3 +2525,6 @@ p {
 .demo-card > p { flex: 0 0 auto; }
 .demo-card .demo-video { width: 100%; border-radius: 12px; background: #111; aspect-ratio: 16 / 9; }
 .demo-card .demo-lang { margin-top: auto; }
+
+.demo-card .call-caption { margin: 1rem 0 .4rem; font-weight: 600; }
+.demo-card .call-video { width: 100%; border-radius: 12px; background: #111; aspect-ratio: 16 / 9; }
