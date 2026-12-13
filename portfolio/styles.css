@@ -2528,3 +2528,14 @@ p {
 
 .demo-card .call-caption { margin: 1rem 0 .4rem; font-weight: 600; }
 .demo-card .call-video { width: 100%; border-radius: 12px; background: #111; aspect-ratio: 16 / 9; }
+
+/* clearer EN/FR video switch */
+.demo-lang { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; margin: .75rem 0 .5rem; }
+.demo-lang-label { font-weight: 700; font-size: .9rem; margin-right: .15rem; }
+.demo-lang button { display: inline-flex; align-items: center; gap: .5rem; padding: .5rem 1rem; border: 2px solid #1f2a44; border-radius: 12px; background: #fff; color: #1f2a44; font-size: 1rem; font-weight: 700; opacity: 1; transition: transform .12s, box-shadow .12s; }
+.demo-lang button:hover { transform: translateY(-1px); box-shadow: 0 3px 0 #1f2a44; }
+.demo-lang button .flag { width: 26px; height: 17px; border-radius: 3px; box-shadow: 0 0 0 1px rgba(0,0,0,.25); flex: none; }
+.demo-lang button.active { background: #1f2a44; color: #fff; border-color: #1f2a44; box-shadow: 0 3px 0 #ffd54a; }
+.demo-lang button.active::after { content: "\25B6"; font-size: .7rem; color: #ffd54a; }
+.demo-card .demo-lang button span { color: inherit; text-transform: none; letter-spacing: 0; font-size: 1rem; font-weight: 700; margin: 0; }
+.demo-card .demo-lang .demo-lang-label { color: #1f2a44; text-transform: none; letter-spacing: 0; font-size: .95rem; }
