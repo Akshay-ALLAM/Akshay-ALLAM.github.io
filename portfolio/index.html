@@ -186,6 +186,24 @@
           <p data-i18n="projects.text">Each project has a short video in English or French and full documentation on GitHub.</p>
         </div>
         <div class="casework-grid demo-grid">
+          <article class="casework-card demo-card reveal" data-demo="inv">
+            <span data-i18n="pj.inv.label">Finance automation</span>
+            <h3 data-i18n="pj.inv.title">Invoice Automation for France</h3>
+            <p data-i18n="pj.inv.text">Reads supplier invoices that arrive as PDF emails, extracts the data with AI, checks the maths, French VAT and SIRET, blocks duplicates, and logs everything to a Google Sheet with an alert email for problem invoices.</p>
+            <ul>
+              <li data-i18n="pj.inv.p1">Built with n8n, Gemini AI, Gmail and Google Sheets.</li>
+              <li data-i18n="pj.inv.p2">Demo with fictional invoices and data.</li>
+            </ul>
+            <div class="demo-lang" role="group" aria-label="Video language">
+              <span class="demo-lang-label" data-i18n="pj.watch">Watch in:</span>
+              <button type="button" class="active" data-demo-lang="en"><svg class="flag" viewBox="0 0 60 40" aria-hidden="true"><rect width="60" height="40" fill="#1f3c88"/><path d="M0 0L60 40M60 0L0 40" stroke="#fff" stroke-width="8"/><path d="M0 0L60 40M60 0L0 40" stroke="#c8102e" stroke-width="3"/><path d="M30 0V40M0 20H60" stroke="#fff" stroke-width="13"/><path d="M30 0V40M0 20H60" stroke="#c8102e" stroke-width="8"/></svg><span>English</span></button>
+              <button type="button" data-demo-lang="fr"><svg class="flag" viewBox="0 0 60 40" aria-hidden="true"><rect width="20" height="40" fill="#1f3c88"/><rect x="20" width="20" height="40" fill="#fff"/><rect x="40" width="20" height="40" fill="#e1262d"/></svg><span>Français</span></button>
+            </div>
+            <video class="project-video demo-video" controls preload="none" playsinline poster="../assets/videos/inv-poster.jpg" data-src-en="../assets/videos/inv-en.mp4" data-src-fr="../assets/videos/inv-fr.mp4" aria-label="Invoice Automation for France video"></video>
+            <div class="casework-meta">
+              <p><a href="https://github.com/Akshay-ALLAM/invoice-automation-france-n8n" target="_blank" rel="noopener" data-i18n="pj.link">Code and documentation on GitHub.</a></p>
+            </div>
+          </article>
           <article class="casework-card demo-card reveal" data-demo="stock">
             <span data-i18n="pj.stock.label">Supply chain</span>
             <h3 data-i18n="pj.stock.title">Supply Chain Stock Rebalancing</h3>
